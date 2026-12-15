@@ -16,6 +16,8 @@ def test_map_dynamic(dynamic: bool | str, expected: str) -> None:
 
 def test_map_rejects_bad_dynamic() -> None:
     """Map raises ValueError for an unknown dynamic value."""
+    with pytest.raises(ValueError, match="dynamic"):
+        Map(dynamic="spin")
 
 
 def test_vector_style_resolve() -> None:
