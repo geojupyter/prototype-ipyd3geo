@@ -2,7 +2,7 @@
 
 import pytest
 
-from ipyd3geo import Map
+from ipyd3geo import Map, VectorStyle
 
 
 @pytest.mark.parametrize(
@@ -22,6 +22,12 @@ def test_map_rejects_bad_dynamic() -> None:
 
 def test_vector_style_resolve() -> None:
     """Resolve applies callables and constants and fills in defaults."""
+    style = VectorStyle(fill_color=lambda p: p["c"], weight=1)
+    assert style.resolve({"c": "red"}) == {
+        **VectorStyle.DEFAULTS,
+        "fill_color": "red",
+        "weight": 1,
+    }
 
 
 def test_geojson_from_string_adds_style() -> None:
