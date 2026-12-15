@@ -54,6 +54,7 @@ uv sync
 pnpm install
 uv run pre-commit install ## Run linters on every commit
 uv run pre-commit run --all-files ## Run the linters manually
+uv run pytest tests/ ## Run the unit tests
 
 ## To test any change, run this, then restart your Jupyter kernel:
 pnpm build
