@@ -2,6 +2,8 @@
 
 import pytest
 
+from ipyd3geo import Map
+
 
 @pytest.mark.parametrize(
     ("dynamic", "expected"),
@@ -9,6 +11,7 @@ import pytest
 )
 def test_map_dynamic(dynamic: bool | str, expected: str) -> None:
     """Map translates each valid dynamic value to its mode."""
+    assert Map(dynamic=dynamic).dynamic == expected
 
 
 def test_map_rejects_bad_dynamic() -> None:
