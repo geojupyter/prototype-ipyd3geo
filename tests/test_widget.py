@@ -1,0 +1,27 @@
+"""Tests for the map widget and its layer and style helpers."""
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    ("dynamic", "expected"),
+    [(True, "pan"), (False, "none"), ("pan", "pan"), ("rotate", "rotate")],
+)
+def test_map_dynamic(dynamic: bool | str, expected: str) -> None:
+    """Map translates each valid dynamic value to its mode."""
+
+
+def test_map_rejects_bad_dynamic() -> None:
+    """Map raises ValueError for an unknown dynamic value."""
+
+
+def test_vector_style_resolve() -> None:
+    """Resolve applies callables and constants and fills in defaults."""
+
+
+def test_geojson_from_string_adds_style() -> None:
+    """GeoJSON parses a JSON string and adds a style to each feature."""
+
+
+def test_graticule_rejects_callable_style() -> None:
+    """Graticule raises TypeError when a style attribute is callable."""

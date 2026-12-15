@@ -105,5 +105,6 @@ convention = "google"
 # Sphinx executes conf.py as a script, so it is not (and must not be) a package.
 # Sphinx also requires the config variable to be named `copyright`.
 "docs/conf.py" = ["INP001", "A001"]
-# pytest relies on bare asserts.
-"tests/**" = ["S101"]
+# pytest relies on bare asserts, collects tests without packages, and passes
+# parametrized values (including bools) as positional arguments.
+"tests/**" = ["S101", "INP001", "FBT001"]
