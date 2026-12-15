@@ -2,7 +2,7 @@
 
 import pytest
 
-from ipyd3geo import Map, VectorStyle
+from ipyd3geo import GeoJSON, Graticule, Map, VectorStyle
 
 
 @pytest.mark.parametrize(
@@ -32,7 +32,12 @@ def test_vector_style_resolve() -> None:
 
 def test_geojson_from_string_adds_style() -> None:
     """GeoJSON parses a JSON string and adds a style to each feature."""
+    layer = GeoJSON('{"type": "FeatureCollection", "features": [{"properties": null}]}')
+    style = layer.data["features"][0]["properties"]["__ipyd3geo_style__"]
+    assert style == VectorStyle.DEFAULTS
 
 
 def test_graticule_rejects_callable_style() -> None:
     """Graticule raises TypeError when a style attribute is callable."""
+    with pytest.raises(TypeError, match="callables"):
+        Graticule(style=VectorStyle(weight=lambda _: 1))
